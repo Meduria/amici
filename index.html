@@ -175,17 +175,22 @@ body{background:#f7f7f5}
 
 
 
-/* real photographic barber tools, softly blended into the page */
+/* premium barber-shear silhouette with a soft, realistic cast shadow */
 .shop-atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.shop-atmosphere .photo{position:absolute;width:min(34vw,470px);height:330px;background-image:url('https://images.pexels.com/photos/8552626/pexels-photo-8552626.jpeg?auto=compress&cs=tinysrgb&w=1000');background-size:cover;background-position:center;border-radius:3px;opacity:.2;filter:grayscale(1) contrast(1.08);mix-blend-mode:multiply;mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.9) 48%,transparent 100%);-webkit-mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.9) 48%,transparent 100%)}
-.shop-atmosphere .photo.one{top:13%;right:-100px;transform:rotate(-13deg)}
-.shop-atmosphere .photo.two{top:58%;left:-165px;transform:rotate(15deg);background-position:35% 60%;mask-image:linear-gradient(315deg,#000 0%,rgba(0,0,0,.85) 48%,transparent 100%);-webkit-mask-image:linear-gradient(315deg,#000 0%,rgba(0,0,0,.85) 48%,transparent 100%)}
+.shop-atmosphere .shear-art{position:absolute;width:clamp(300px,43vw,650px);height:auto;opacity:.2;overflow:visible;filter:drop-shadow(0 22px 22px rgba(0,0,0,.22))}
+.shop-atmosphere .shear-art.one{top:8%;right:-145px;transform:rotate(-17deg)}
+.shop-atmosphere .shear-art.two{width:clamp(220px,29vw,420px);left:-120px;top:61%;transform:rotate(158deg);opacity:.14}
+.shop-atmosphere .blade{fill:url(#steel);stroke:#343434;stroke-width:1.2}
+.shop-atmosphere .edge{fill:none;stroke:rgba(255,255,255,.9);stroke-width:2;stroke-linecap:round}
+.shop-atmosphere .handle{fill:url(#handle);stroke:#303030;stroke-width:1.4}
+.shop-atmosphere .pivot{fill:url(#pivot);stroke:#292929;stroke-width:1.2}
+.shop-atmosphere .detail{fill:none;stroke:rgba(255,255,255,.75);stroke-width:1.2}
 main,.nav,footer,.dock{position:relative;z-index:1}
 .mascot,.intro-screen{z-index:64}
 @media(max-width:760px){
- .shop-atmosphere .photo{width:230px;height:180px;opacity:.2}
- .shop-atmosphere .photo.one{top:14%;right:-110px}
- .shop-atmosphere .photo.two{top:68%;left:-130px}
+ .shop-atmosphere .shear-art{width:310px}
+ .shop-atmosphere .shear-art.one{top:12%;right:-175px}
+ .shop-atmosphere .shear-art.two{width:230px;left:-145px;top:69%}
 }
 
 /* opening mascot reveal */
@@ -267,7 +272,29 @@ main,.nav,footer,.dock{position:relative;z-index:1}
 </head>
 <body id="top">
 
-<div class="shop-atmosphere" aria-hidden="true"><div class="photo one"></div><div class="photo two"></div></div>
+<div class="shop-atmosphere" aria-hidden="true">
+<svg class="shear-art one" viewBox="0 0 520 360">
+<defs>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#9b9b9b"/><stop offset=".48" stop-color="#f8f8f8"/><stop offset=".72" stop-color="#777"/><stop offset="1" stop-color="#e5e5e5"/></linearGradient>
+ <linearGradient id="handle" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#555"/><stop offset=".28" stop-color="#151515"/><stop offset=".62" stop-color="#777"/><stop offset="1" stop-color="#111"/></linearGradient>
+ <radialGradient id="pivot"><stop stop-color="#f5f5f5"/><stop offset=".42" stop-color="#777"/><stop offset="1" stop-color="#222"/></radialGradient>
+</defs>
+<g transform="translate(8 7)">
+ <path class="blade" d="M246 185C192 145 117 93 38 35 24 25 14 28 20 43c42 94 107 153 203 166z"/>
+ <path class="blade" d="M253 177C300 115 367 61 468 18c16-7 25 1 14 15-61 79-130 133-219 164z"/>
+ <path class="edge" d="M31 39c61 62 119 108 186 144M470 28c-68 62-128 105-198 151"/>
+ <path class="handle" d="M224 193C180 205 136 233 106 273c-20 27-11 60 15 68 31 10 60-14 72-42 14-33 17-69 31-94z"/>
+ <path class="handle" d="M269 190c42 11 85 40 113 81 19 28 8 61-18 68-31 8-59-17-69-45-12-34-14-70-26-95z"/>
+ <ellipse cx="145" cy="291" rx="25" ry="33" transform="rotate(35 145 291)" fill="none" stroke="#333" stroke-width="8"/>
+ <ellipse cx="347" cy="290" rx="25" ry="33" transform="rotate(-35 347 290)" fill="none" stroke="#333" stroke-width="8"/>
+ <ellipse cx="145" cy="291" rx="18" ry="25" transform="rotate(35 145 291)" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>
+ <ellipse cx="347" cy="290" rx="18" ry="25" transform="rotate(-35 347 290)" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>
+ <circle class="pivot" cx="250" cy="184" r="12"/><circle class="detail" cx="250" cy="184" r="4"/>
+</g></svg>
+<svg class="shear-art two" viewBox="0 0 520 360" aria-hidden="true">
+<use href="#shear-master"/>
+</svg>
+</div>
 <a class="skip" href="#about" data-i="skip">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
