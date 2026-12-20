@@ -150,7 +150,7 @@ body{background:#f7f7f5}
 .card:focus-visible{outline:3px solid var(--acid);outline-offset:4px}
 .why-kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 1rem;font:700 .68rem var(--fb);letter-spacing:.18em;text-transform:uppercase;color:#666}
 .why-kicker::before{content:"";width:26px;height:1px;background:currentColor}
-.mascot{position:fixed;z-index:65;top:0;left:0;width:76px;height:94px;padding:0;border:0;background:none;color:#050505;cursor:pointer;pointer-events:auto;transform:translate3d(12px,22vh,0);will-change:transform;filter:drop-shadow(0 12px 18px rgba(0,0,0,.16));transition:filter .25s}
+.mascot{position:fixed;z-index:65;top:0;left:0;width:76px;height:94px;padding:0;border:0;background:none;color:#050505;cursor:pointer;pointer-events:auto;transform:translate3d(12px,22vh,0);will-change:transform;filter:drop-shadow(0 12px 18px rgba(0,0,0,.16));transition:transform 1.35s cubic-bezier(.16,1,.3,1),filter .3s}
 .mascot-shell{position:absolute;left:4px;top:22px;width:68px;height:68px;border:1px solid rgba(0,0,0,.2);border-radius:23px;background:rgba(247,247,245,.94);backdrop-filter:blur(12px);display:block;box-shadow:inset 0 0 0 5px rgba(255,255,255,.65);transition:transform .3s}
 .mascot-shell::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(0,0,0,.25);border-radius:17px;animation:spin 14s linear infinite}
 .mascot-eye{position:absolute;width:5px;height:5px;border-radius:50%;background:#050505;top:25px;transition:transform .2s}
@@ -173,6 +173,8 @@ body{background:#f7f7f5}
 
 
 /* opening mascot reveal */
+.js main{opacity:0;transform:translate3d(0,22px,0);filter:blur(5px);transition:opacity 1.15s cubic-bezier(.16,1,.3,1),transform 1.35s cubic-bezier(.16,1,.3,1),filter 1.2s ease}
+.js body.page-ready main{opacity:1;transform:none;filter:none}
 .intro-screen{position:fixed;inset:0;z-index:64;background:#f7f7f5;display:grid;place-items:center;opacity:1;visibility:visible;transition:opacity .85s var(--ease),visibility .85s;}
 .intro-screen.dismiss{opacity:0;visibility:hidden;pointer-events:none}
 .mascot.intro-active{left:calc(50% - 38px);top:calc(50% - 47px);transform:translate3d(0,0,0) scale(2.05)!important;transition:transform 1.25s cubic-bezier(.16,1,.3,1),filter .25s}
@@ -420,6 +422,7 @@ if(mascot){
     if(!intro)return;
     intro=false;
     mascot.classList.remove('intro-active');
+    document.body.classList.add('page-ready');
     introScreen.classList.add('dismiss');
     schedule();
     setTimeout(()=>introScreen.remove(),1000);
