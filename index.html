@@ -155,8 +155,8 @@ body{background:#f7f7f5}
 .mascot-shell::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(0,0,0,.25);border-radius:17px;animation:spin 14s linear infinite}
 .mascot-eye{position:absolute;width:5px;height:5px;border-radius:50%;background:#050505;top:25px;transition:transform .2s}
 .mascot-eye.one{left:23px}.mascot-eye.two{right:23px}
-.mascot-mouth{position:absolute;top:37px;left:29px;width:10px;height:5px;border-bottom:1.5px solid;border-radius:0 0 10px 10px;transition:all .2s}
-.mascot-tail{position:absolute;left:35px;top:87px;width:1px;height:12px;background:linear-gradient(#050505,transparent)}
+.mascot-mouth{position:absolute;top:37px;left:29px;width:10px;height:5px;border:0;border-bottom:1.5px solid;border-radius:0 0 10px 10px;transition:all .2s}
+
 .mascot-bubble{position:absolute;left:0;bottom:82px;min-width:190px;max-width:220px;padding:11px 14px;border:1px solid #050505;border-radius:16px 16px 16px 4px;background:#fff;color:#050505;font:700 12px/1.35 var(--fb);text-align:left;box-shadow:0 10px 28px rgba(0,0,0,.12);opacity:0;visibility:hidden;transform:translateY(9px) scale(.94);transform-origin:bottom left;transition:opacity .3s,transform .45s var(--ease),visibility .3s}
 .mascot.landed .mascot-bubble{opacity:1;visibility:visible;transform:none}
 .mascot.landed{cursor:pointer}
@@ -220,7 +220,7 @@ body{background:#f7f7f5}
   <button class="btn" id="lang2" type="button" data-i="other">العربية</button>
 </nav>
 
-<div class="intro-screen" id="introScreen" aria-hidden="true"></div>\n<button class="mascot intro-active" id="mascot" type="button" aria-label="Chat with AMICI on WhatsApp"><span class="mascot-bubble" id="mascotBubble">How can I help you, sir?</span><span class="mascot-shell"><i class="mascot-eye one"></i><i class="mascot-eye two"></i><i class="mascot-mouth"></i></span><i class="mascot-tail"></i></button>
+<div class="intro-screen" id="introScreen" aria-hidden="true"></div>\n<button class="mascot intro-active" id="mascot" type="button" aria-label="Chat with AMICI on WhatsApp"><span class="mascot-bubble" id="mascotBubble">How can I help you, sir?</span><span class="mascot-shell"><i class="mascot-eye one"></i><i class="mascot-eye two"></i><i class="mascot-mouth"></i></span></button>
 <main>
 <section class="hero">
   <div class="txt">
