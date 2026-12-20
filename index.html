@@ -220,7 +220,8 @@ body{background:#f7f7f5}
   <button class="btn" id="lang2" type="button" data-i="other">العربية</button>
 </nav>
 
-<div class="intro-screen" id="introScreen" aria-hidden="true"></div>\n<button class="mascot intro-active" id="mascot" type="button" aria-label="Chat with AMICI on WhatsApp"><span class="mascot-bubble" id="mascotBubble">How can I help you, sir?</span><span class="mascot-shell"><i class="mascot-eye one"></i><i class="mascot-eye two"></i><i class="mascot-mouth"></i></span></button>
+<div class="intro-screen" id="introScreen" aria-hidden="true"></div>
+<button class="mascot intro-active" id="mascot" type="button" aria-label="Chat with AMICI on WhatsApp"><span class="mascot-bubble" id="mascotBubble">How can I help you, sir?</span><span class="mascot-shell"><i class="mascot-eye one"></i><i class="mascot-eye two"></i><i class="mascot-mouth"></i></span></button>
 <main>
 <section class="hero">
   <div class="txt">
@@ -412,7 +413,22 @@ if(mascot){
     if(landed&&currentTarget){window.open(WA,'_blank','noopener');}
     else{mascot.classList.add('scared');evadeX+=(Math.random()>.5?1:-1)*70;evadeY-=28;mascot.style.transform='translate3d('+(baseX+evadeX)+'px,'+(baseY+evadeY)+'px,0) rotate(-18deg)';setTimeout(schedule,450)}
   });
-  render();
+  // Keep the opening screen visible for two seconds, then fade it out
+  // and send the mascot smoothly to its first landing position.
+  const introScreen=document.getElementById('introScreen');
+  function finishIntro(){
+    if(!intro)return;
+    intro=false;
+    mascot.classList.remove('intro-active');
+    introScreen.classList.add('dismiss');
+    schedule();
+    setTimeout(()=>introScreen.remove(),1000);
+  }
+  if(reduced){
+    finishIntro();
+  }else{
+    setTimeout(finishIntro,2000);
+  }
 }
 
 // buttons: fill grows from where the pointer enters or leaves
