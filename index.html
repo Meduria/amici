@@ -150,16 +150,23 @@ body{background:#f7f7f5}
 .card:focus-visible{outline:3px solid var(--acid);outline-offset:4px}
 .why-kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 1rem;font:700 .68rem var(--fb);letter-spacing:.18em;text-transform:uppercase;color:#666}
 .why-kicker::before{content:"";width:26px;height:1px;background:currentColor}
-.mascot{position:fixed;z-index:35;left:clamp(12px,3vw,42px);top:0;width:72px;height:92px;pointer-events:none;transform:translate3d(0,22vh,0);will-change:transform;filter:drop-shadow(0 12px 18px rgba(0,0,0,.16))}
-.mascot-shell{position:relative;width:68px;height:68px;border:1px solid rgba(0,0,0,.2);border-radius:23px;background:rgba(247,247,245,.84);backdrop-filter:blur(12px);display:grid;place-items:center;box-shadow:inset 0 0 0 5px rgba(255,255,255,.65)}
+.mascot{position:fixed;z-index:55;top:0;left:0;width:76px;height:94px;padding:0;border:0;background:none;color:#050505;cursor:pointer;pointer-events:auto;transform:translate3d(12px,22vh,0);will-change:transform;filter:drop-shadow(0 12px 18px rgba(0,0,0,.16));transition:filter .25s}
+.mascot-shell{position:absolute;left:4px;top:22px;width:68px;height:68px;border:1px solid rgba(0,0,0,.2);border-radius:23px;background:rgba(247,247,245,.94);backdrop-filter:blur(12px);display:block;box-shadow:inset 0 0 0 5px rgba(255,255,255,.65);transition:transform .3s}
 .mascot-shell::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(0,0,0,.25);border-radius:17px;animation:spin 14s linear infinite}
-.mascot-eye{position:absolute;width:5px;height:5px;border-radius:50%;background:#050505;top:25px}
+.mascot-eye{position:absolute;width:5px;height:5px;border-radius:50%;background:#050505;top:25px;transition:transform .2s}
 .mascot-eye.one{left:23px}.mascot-eye.two{right:23px}
-.mascot-mouth{position:absolute;top:37px;width:10px;height:5px;border-bottom:1.5px solid;border-radius:0 0 10px 10px}
-.mascot-mark{font:800 10px var(--fd);position:absolute;bottom:8px;letter-spacing:.04em}
-.mascot-label{position:absolute;left:76px;top:23px;white-space:nowrap;font:700 8px var(--fb);letter-spacing:.15em;background:#050505;color:#fff;padding:5px 8px;border-radius:4px;opacity:0;transform:translateX(-6px);transition:.3s}
-.mascot:hover .mascot-label{opacity:1;transform:none}
-.mascot-tail{position:absolute;left:31px;top:65px;width:1px;height:25px;background:linear-gradient(#050505,transparent)}
+.mascot-mouth{position:absolute;top:37px;left:29px;width:10px;height:5px;border-bottom:1.5px solid;border-radius:0 0 10px 10px;transition:all .2s}
+.mascot-tail{position:absolute;left:35px;top:87px;width:1px;height:12px;background:linear-gradient(#050505,transparent)}
+.mascot-bubble{position:absolute;left:0;bottom:82px;min-width:190px;max-width:220px;padding:11px 14px;border:1px solid #050505;border-radius:16px 16px 16px 4px;background:#fff;color:#050505;font:700 12px/1.35 var(--fb);text-align:left;box-shadow:0 10px 28px rgba(0,0,0,.12);opacity:0;visibility:hidden;transform:translateY(9px) scale(.94);transform-origin:bottom left;transition:opacity .3s,transform .45s var(--ease),visibility .3s}
+.mascot.landed .mascot-bubble{opacity:1;visibility:visible;transform:none}
+.mascot.landed{cursor:pointer}
+.mascot.landed:hover .mascot-shell{transform:translateY(-5px) scale(1.04)}
+.mascot.scared .mascot-shell{transform:rotate(-12deg) scale(.92)}
+.mascot.scared .mascot-eye{transform:translateY(-4px) scaleY(.7)}
+.mascot.scared .mascot-mouth{top:39px;width:7px;height:7px;border:1.5px solid;border-radius:50%}
+.mascot:focus-visible{outline:2px solid #c7ff3d;outline-offset:5px;border-radius:18px}
+@media(max-width:760px){.mascot{scale:.82;transform-origin:top left}.mascot-bubble{min-width:170px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.mascot-shell::before{animation:none}.mascot,.mascot-shell,.mascot-bubble{transition:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:760px){.mascot{left:12px;scale:.78;transform-origin:top left}.mascot-label{display:none}.card{min-height:175px}.card:hover{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.hero::after,.mascot-shell::before{animation:none}.card,.card::before,.card::after{transition:none}.card:hover{transform:none}}
@@ -206,7 +213,7 @@ body{background:#f7f7f5}
   <button class="btn" id="lang2" type="button" data-i="other">العربية</button>
 </nav>
 
-<div class="mascot" id="mascot" aria-hidden="true"><div class="mascot-shell"><i class="mascot-eye one"></i><i class="mascot-eye two"></i><i class="mascot-mouth"></i><span class="mascot-mark">A—01</span></div><span class="mascot-label">YOUR STYLE COMPANION</span><i class="mascot-tail"></i></div>
+<button class="mascot" id="mascot" type="button" aria-label="Chat with AMICI on WhatsApp"><span class="mascot-bubble" id="mascotBubble">How can I help you, sir?</span><span class="mascot-shell"><i class="mascot-eye one"></i><i class="mascot-eye two"></i><i class="mascot-mouth"></i></span><i class="mascot-tail"></i></button>
 <main>
 <section class="hero">
   <div class="txt">
@@ -353,15 +360,53 @@ if(saved!='en'||matchMedia('(prefers-reduced-motion:reduce)').matches){cta.class
 
 
 
-// AMICI companion: a small floating brand character that travels through the scroll.
+// The companion hops between visible page items, settles above them, and invites a WhatsApp chat.
 const mascot=document.getElementById('mascot');
-if(mascot&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  let target=0,current=0,raf=0;
-  const move=()=>{target=window.scrollY; if(!raf)raf=requestAnimationFrame(tick)};
-  function tick(){current+=(target-current)*.105;const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);const progress=current/max;const wave=Math.sin(progress*Math.PI*8)*13;const x=12+Math.sin(progress*Math.PI*2)*Math.min(30,innerWidth*.025);mascot.style.transform='translate3d('+x+'px,'+(Math.max(18,innerHeight*.16+progress*(innerHeight*.56)+wave))+'px,0) rotate('+(Math.sin(progress*Math.PI*6)*7)+'deg)';if(Math.abs(target-current)>.5)raf=requestAnimationFrame(tick);else raf=0}
-  addEventListener('scroll',move,{passive:true});addEventListener('resize',move,{passive:true});move();
+const bubble=document.getElementById('mascotBubble');
+if(mascot){
+  const landingItems=[...document.querySelectorAll('.hero .txt,#about h2,.card,.stmt,.svc li,.hrs,#visit h2')];
+  let currentTarget=null,landed=false,raf=0,scrolling=false,scareTimer=0,baseX=12,baseY=innerHeight*.2,evadeX=0,evadeY=0;
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function findLanding(){
+    const mid=innerHeight*.48;
+    let best=null,bestDist=Infinity;
+    landingItems.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-35)return;const y=Math.max(75,Math.min(innerHeight-100,r.top));const d=Math.abs(y-mid);if(d<bestDist){best= {el,i,r,y};bestDist=d}});
+    return best&&bestDist<innerHeight*.47?best:null;
+  }
+  function render(){
+    const hit=findLanding();currentTarget=hit;
+    if(hit){
+      const r=hit.el.getBoundingClientRect();
+      const rightSide=hit.i%2===1;
+      const desiredX=rightSide?Math.min(innerWidth-88,r.right-64):Math.max(10,r.left-14);
+      const desiredY=Math.max(90,Math.min(innerHeight-115,r.top-82));
+      baseX=desiredX;baseY=desiredY;
+      landed=true;mascot.classList.add('landed');mascot.classList.remove('scared');
+      bubble.textContent=lang==='ar'?'كيف يمكنني مساعدتك يا سيدي؟':'How can I help you, sir?';
+      mascot.style.transform='translate3d('+baseX+'px,'+baseY+'px,0) rotate('+Math.sin(performance.now()/650)*3+'deg)';
+    }else{
+      landed=false;mascot.classList.remove('landed');
+      baseX=innerWidth*.5-38;baseY=innerHeight*.28;
+      mascot.style.transform='translate3d('+(baseX+evadeX)+'px,'+(baseY+evadeY)+'px,0) rotate(0deg)';
+    }
+  }
+  function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})}
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});
+  mascot.addEventListener('pointermove',e=>{
+    if(landed)return;
+    const r=mascot.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    const dx=cx-e.clientX,dy=cy-e.clientY,len=Math.hypot(dx,dy)||1;
+    evadeX=Math.max(-110,Math.min(110,evadeX+dx/len*24));evadeY=Math.max(-65,Math.min(65,evadeY+dy/len*17));
+    mascot.classList.add('scared');clearTimeout(scareTimer);scareTimer=setTimeout(()=>mascot.classList.remove('scared'),700);
+    mascot.style.transform='translate3d('+(baseX+evadeX)+'px,'+(baseY+evadeY)+'px,0) rotate(-13deg)';
+  });
+  mascot.addEventListener('pointerleave',()=>{evadeX*=.25;evadeY*=.25;mascot.classList.remove('scared');schedule()});
+  mascot.addEventListener('click',()=>{
+    if(landed&&currentTarget){window.open(WA,'_blank','noopener');}
+    else{mascot.classList.add('scared');evadeX+=(Math.random()>.5?1:-1)*70;evadeY-=28;mascot.style.transform='translate3d('+(baseX+evadeX)+'px,'+(baseY+evadeY)+'px,0) rotate(-18deg)';setTimeout(schedule,450)}
+  });
+  render();
 }
-$('.card').forEach(card=>card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 
 // buttons: fill grows from where the pointer enters or leaves
 $$('.btn').forEach(b=>{
