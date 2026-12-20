@@ -175,22 +175,14 @@ body{background:#f7f7f5}
 
 
 
-/* premium barber-shear silhouette with a soft, realistic cast shadow */
 .shop-atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.shop-atmosphere .shear-art{position:absolute;width:clamp(300px,43vw,650px);height:auto;overflow:visible;filter:drop-shadow(0 22px 22px rgba(0,0,0,.22))opacity:.2;filter:none;mix-blend-mode:multiply;}
+.shop-atmosphere .shear-art{position:absolute;display:block;width:clamp(300px,43vw,650px);height:auto;opacity:.2;filter:none;mix-blend-mode:normal}
 .shop-atmosphere .shear-art.one{top:8%;right:-145px;transform:rotate(-17deg)}
-.shop-atmosphere .shear-art.two{width:clamp(220px,29vw,420px);left:-120px;top:61%;transform:rotate(158deg);opacity:.14}
-.shop-atmosphere .blade{fill:url(#steel);stroke:#343434;stroke-width:1.2}
-.shop-atmosphere .edge{fill:none;stroke:rgba(255,255,255,.9);stroke-width:2;stroke-linecap:round}
-.shop-atmosphere .handle{fill:url(#handle);stroke:#303030;stroke-width:1.4}
-.shop-atmosphere .pivot{fill:url(#pivot);stroke:#292929;stroke-width:1.2}
-.shop-atmosphere .detail{fill:none;stroke:rgba(255,255,255,.75);stroke-width:1.2}
 main,.nav,footer,.dock{position:relative;z-index:1}
 .mascot,.intro-screen{z-index:64}
 @media(max-width:760px){
  .shop-atmosphere .shear-art{width:310px}
  .shop-atmosphere .shear-art.one{top:12%;right:-175px}
- .shop-atmosphere .shear-art.two{width:230px;left:-145px;top:69%}
 }
 
 /* opening mascot reveal */
