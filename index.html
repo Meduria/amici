@@ -150,7 +150,7 @@ body{background:#f7f7f5}
 .card:focus-visible{outline:3px solid var(--acid);outline-offset:4px}
 .why-kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 1rem;font:700 .68rem var(--fb);letter-spacing:.18em;text-transform:uppercase;color:#666}
 .why-kicker::before{content:"";width:26px;height:1px;background:currentColor}
-.mascot{position:fixed;z-index:55;top:0;left:0;width:76px;height:94px;padding:0;border:0;background:none;color:#050505;cursor:pointer;pointer-events:auto;transform:translate3d(12px,22vh,0);will-change:transform;filter:drop-shadow(0 12px 18px rgba(0,0,0,.16));transition:filter .25s}
+.mascot{position:fixed;z-index:65;top:0;left:0;width:76px;height:94px;padding:0;border:0;background:none;color:#050505;cursor:pointer;pointer-events:auto;transform:translate3d(12px,22vh,0);will-change:transform;filter:drop-shadow(0 12px 18px rgba(0,0,0,.16));transition:filter .25s}
 .mascot-shell{position:absolute;left:4px;top:22px;width:68px;height:68px;border:1px solid rgba(0,0,0,.2);border-radius:23px;background:rgba(247,247,245,.94);backdrop-filter:blur(12px);display:block;box-shadow:inset 0 0 0 5px rgba(255,255,255,.65);transition:transform .3s}
 .mascot-shell::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(0,0,0,.25);border-radius:17px;animation:spin 14s linear infinite}
 .mascot-eye{position:absolute;width:5px;height:5px;border-radius:50%;background:#050505;top:25px;transition:transform .2s}
@@ -171,6 +171,13 @@ body{background:#f7f7f5}
 @media(max-width:760px){.mascot{left:12px;scale:.78;transform-origin:top left}.mascot-label{display:none}.card{min-height:175px}.card:hover{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.hero::after,.mascot-shell::before{animation:none}.card,.card::before,.card::after{transition:none}.card:hover{transform:none}}
 
+
+/* opening mascot reveal */
+.intro-screen{position:fixed;inset:0;z-index:64;background:#f7f7f5;display:grid;place-items:center;opacity:1;visibility:visible;transition:opacity .85s var(--ease),visibility .85s;}
+.intro-screen.dismiss{opacity:0;visibility:hidden;pointer-events:none}
+.mascot.intro-active{left:calc(50% - 38px);top:calc(50% - 47px);transform:translate3d(0,0,0) scale(2.05)!important;transition:transform 1.25s cubic-bezier(.16,1,.3,1),filter .25s}
+.mascot.intro-active .mascot-bubble{display:none}
+@media(prefers-reduced-motion:reduce){.intro-screen,.mascot.intro-active{transition:none}}
 </style>
 </head>
 <body id="top">
@@ -213,7 +220,7 @@ body{background:#f7f7f5}
   <button class="btn" id="lang2" type="button" data-i="other">العربية</button>
 </nav>
 
-<button class="mascot" id="mascot" type="button" aria-label="Chat with AMICI on WhatsApp"><span class="mascot-bubble" id="mascotBubble">How can I help you, sir?</span><span class="mascot-shell"><i class="mascot-eye one"></i><i class="mascot-eye two"></i><i class="mascot-mouth"></i></span><i class="mascot-tail"></i></button>
+<div class="intro-screen" id="introScreen" aria-hidden="true"></div>\n<button class="mascot intro-active" id="mascot" type="button" aria-label="Chat with AMICI on WhatsApp"><span class="mascot-bubble" id="mascotBubble">How can I help you, sir?</span><span class="mascot-shell"><i class="mascot-eye one"></i><i class="mascot-eye two"></i><i class="mascot-mouth"></i></span><i class="mascot-tail"></i></button>
 <main>
 <section class="hero">
   <div class="txt">
@@ -365,7 +372,7 @@ const mascot=document.getElementById('mascot');
 const bubble=document.getElementById('mascotBubble');
 if(mascot){
   const landingItems=[...document.querySelectorAll('.hero .txt,#about h2,.card,.stmt,.svc li,.hrs,#visit h2')];
-  let currentTarget=null,landed=false,raf=0,scrolling=false,scareTimer=0,baseX=12,baseY=innerHeight*.2,evadeX=0,evadeY=0;
+  let currentTarget=null,landed=false,raf=0,scrolling=false,scareTimer=0,baseX=12,baseY=innerHeight*.2,evadeX=0,evadeY=0,intro=true;
   const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function findLanding(){
     const mid=innerHeight*.48;
