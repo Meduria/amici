@@ -182,6 +182,73 @@ body{background:#f7f7f5}
 .mascot.intro-active{left:calc(50% - 38px);top:calc(50% - 47px);transform:translate3d(0,0,0) scale(2.05)!important;transition:transform 1.25s cubic-bezier(.16,1,.3,1),filter .25s}
 .mascot.intro-active .mascot-bubble{display:none}
 @media(prefers-reduced-motion:reduce){.intro-screen,.mascot.intro-active{transition:none}}
+
+/* phone-first refinement */
+@media(max-width:600px){
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 62px)}
+  body{font-size:1rem;line-height:1.65;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .nav{height:62px;padding:.45rem 1rem;gap:.65rem}
+  .brand{font-size:1.08rem}
+  .mb{width:44px;height:44px;flex:0 0 44px}
+  .hero{min-height:calc(100svh - 62px);min-height:calc(100dvh - 62px);padding:5rem 1.1rem 4rem}
+  .hero::before{background-size:21px 21px}
+  .hero::after{width:82vw;box-shadow:0 0 0 26px rgba(0,0,0,.018),0 0 0 52px rgba(0,0,0,.014)}
+  .title{font-size:clamp(3.5rem,19vw,7rem);line-height:1.02;letter-spacing:-.065em}
+  .sub{font-size:clamp(.82rem,3.5vw,1rem);letter-spacing:.2em;margin-top:.8rem}
+  .slogan{font-size:1rem;line-height:1.5;max-width:19rem;margin:1.2rem auto 1.6rem}
+  .cta{width:100%;max-width:340px;display:grid;grid-template-columns:1fr;gap:.7rem}
+  .cta .btn,.cta .btn.pri{width:100%;min-height:52px;padding:1rem 1.2rem;font-size:.92rem}
+  .sec{padding:4rem 1.15rem}
+  .split{grid-template-columns:1fr;gap:1rem}
+  h2{font-size:clamp(2rem,9vw,3rem);line-height:1.12;margin-bottom:.8rem}
+  .big{font-size:1.08rem;line-height:1.55}
+  .bento{grid-template-columns:1fr;gap:10px;margin:1.5rem 0}
+  .card,.card.lg{min-height:145px;padding:1.25rem;border-radius:22px;gap:1.4rem}
+  .card.lg{min-height:220px}
+  .card .art{height:145px}
+  .card h3{font-size:1.05rem}
+  .card.lg h3{font-size:1.5rem}
+  .dark{padding:4.5rem 1.15rem}
+  .stmt{font-size:clamp(2.4rem,11.5vw,4.2rem);line-height:1.08;letter-spacing:-.055em}
+  .svc{margin:1.5rem 0 1.2rem}
+  .svc a{min-height:68px;padding:1rem .15rem;font-size:clamp(1.1rem,5vw,1.5rem)}
+  .svc a:hover,.svc a:focus-visible{padding-inline:.55rem}
+  .svc small{font-size:.76rem;white-space:nowrap}
+  .hrs{padding:1.35rem;border-radius:22px;margin-top:1rem}
+  .hrs .btn{width:100%;min-height:48px;padding:.9rem 1rem;text-align:center;line-height:1.35}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+  .row .btn{min-height:50px;padding:.9rem .6rem}
+  footer{padding:1.5rem 1.15rem 1.8rem;display:grid;gap:1rem;font-size:.78rem}
+  footer>div{display:flex;flex-wrap:wrap;gap:.8rem 1.1rem}
+  footer a{margin:0}
+  .dock{gap:.55rem;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom,0px))}
+  .dock .btn{min-height:50px;padding:.9rem .8rem;font-size:.88rem}
+  .dock .pri{flex:1.5}
+  .dock .btn:not(.pri){flex:1}
+  .mascot{width:64px;height:78px;scale:.72;transform-origin:top left}
+  .mascot-shell{left:4px;top:18px;width:58px;height:58px;border-radius:20px}
+  .mascot-shell::before{inset:6px;border-radius:15px}
+  .mascot-eye{top:22px}
+  .mascot-eye.one{left:19px}.mascot-eye.two{right:19px}
+  .mascot-mouth{top:33px;left:24px}
+  .mascot-bubble{left:0;bottom:70px;min-width:158px;max-width:min(205px,calc(100vw - 88px));padding:10px 12px;font-size:10px}
+  .mascot.intro-active{left:calc(50% - 32px);top:calc(50% - 39px);transform:scale(1.7)!important}
+}
+@media(max-width:380px){
+  .sec{padding-inline:1rem}
+  .title{font-size:clamp(3.2rem,18vw,4.3rem)}
+  .row{grid-template-columns:1fr}
+  .mascot-bubble{min-width:145px}
+}
+@media(hover:none){
+  .card:hover{transform:none;box-shadow:none}
+  .card:hover::before{transform:scaleY(0)}
+  .card:hover::after{opacity:0}
+  .svc a:hover{background-size:100% 0;color:var(--ink);padding-inline:.15rem}
+  .btn:hover{color:var(--ink)}
+  .btn:hover::before{clip-path:circle(0 at var(--x,50%) var(--y,100%))}
+}
+
 </style>
 </head>
 <body id="top">
@@ -390,8 +457,13 @@ if(mascot){
     if(hit){
       const r=hit.el.getBoundingClientRect();
       const rightSide=hit.i%2===1;
-      const desiredX=rightSide?Math.min(innerWidth-88,r.right-64):Math.max(10,r.left-14);
-      const desiredY=Math.max(90,Math.min(innerHeight-115,r.top-82));
+      const phone=innerWidth<=600;
+      const desiredX=phone
+        ? Math.max(8,Math.min(innerWidth-72,rightSide?r.right-58:r.left-8))
+        : (rightSide?Math.min(innerWidth-88,r.right-64):Math.max(10,r.left-14));
+      const desiredY=phone
+        ? Math.max(76,Math.min(innerHeight-150,r.top-68))
+        : Math.max(90,Math.min(innerHeight-115,r.top-82));
       baseX=desiredX;baseY=desiredY;
       landed=true;mascot.classList.add('landed');mascot.classList.remove('scared');
       mascot.style.transform='translate3d('+baseX+'px,'+baseY+'px,0) rotate('+Math.sin(performance.now()/650)*3+'deg)';
