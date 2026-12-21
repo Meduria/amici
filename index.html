@@ -508,14 +508,26 @@ if(mascot){
   let bubbleCycle=null,typingTimer=null;
   function typeGreeting(){
     clearInterval(typingTimer);
-    const message=lang==='ar'?'كيف يمكنني مساعدتك يا سيدي؟':'How can I help you, sir?';
-    bubble.textContent='';
-    mascot.classList.add('talking');
-    let index=0;
-    typingTimer=setInterval(()=>{
-      bubble.textContent=message.slice(0,++index);
-      if(index>=message.length){clearInterval(typingTimer);typingTimer=null;mascot.classList.remove('talking');}
-    },lang==='ar'?75:65);
+    const messages=lang==='ar'
+      ?['كيف يمكنني مساعدتك يا سيدي؟','اضغط عليّ للتواصل معنا.']
+      :['How can I help you, sir?','Click or tap me to get in touch.'];
+    let phrase=0;
+    const typePhrase=()=>{
+      const message=messages[phrase];
+      bubble.textContent='';
+      mascot.classList.add('talking');
+      let index=0;
+      typingTimer=setInterval(()=>{
+        bubble.textContent=message.slice(0,++index);
+        if(index>=message.length){
+          clearInterval(typingTimer);typingTimer=null;
+          mascot.classList.remove('talking');
+          phrase++;
+          if(phrase<messages.length)setTimeout(typePhrase,650);
+        }
+      },lang==='ar'?75:65);
+    };
+    typePhrase();
   }
   function showGreeting(){
     mascot.classList.add('bubble-visible');
