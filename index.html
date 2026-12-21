@@ -194,9 +194,12 @@ body{background:#f7f7f5}
 
 
 .shop-atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.shop-atmosphere .shear-art{position:absolute;display:block;width:clamp(300px,43vw,650px);height:auto;opacity:.2;filter:none;mix-blend-mode:normal}
+.shop-atmosphere .shear-art{position:absolute;display:block;width:clamp(300px,43vw,650px);height:auto;opacity:.2;filter:none;mix-blend-mode:normal;transition:opacity 1.2s ease}
+.shop-atmosphere.scissors-away .shear-art{opacity:0}
 .shop-atmosphere .shear-art.one{top:8%;right:-145px;transform:rotate(-17deg)}
-main,.nav,footer,.dock{position:relative;z-index:1}
+main,footer,.dock{position:relative;z-index:1}
+.nav{position:fixed!important;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:60;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .4s ease;will-change:transform}
+.nav.nav-hidden{transform:translateY(calc(-100% - env(safe-area-inset-top,0px)));opacity:0;pointer-events:none}
 .mascot,.intro-screen{z-index:64}
 @media(max-width:760px){
  .shop-atmosphere .shear-art{width:310px}
@@ -470,6 +473,36 @@ if(saved!='en'||matchMedia('(prefers-reduced-motion:reduce)').matches){cta.class
 }
 
 
+
+// Auto-hide the fixed navigation while moving down; reveal it on upward movement or after scrolling stops.
+const siteNav=document.querySelector('.nav');
+let lastScrollY=window.scrollY,navStopTimer=null,navScrollRaf=false;
+function updateScrollChrome(){
+  const y=window.scrollY,delta=y-lastScrollY;
+  if(y<80){siteNav?.classList.remove('nav-hidden');}
+  else if(delta>2){siteNav?.classList.add('nav-hidden');}
+  else if(delta<-2){siteNav?.classList.remove('nav-hidden');}
+  lastScrollY=y;
+  clearTimeout(navStopTimer);
+  navStopTimer=setTimeout(()=>siteNav?.classList.remove('nav-hidden'),650);
+  navScrollRaf=false;
+}
+addEventListener('scroll',()=>{if(!navScrollRaf){navScrollRaf=true;requestAnimationFrame(updateScrollChrome)}},{passive:true});
+
+// Fade the background scissors after two seconds away from the hero; restore them on return.
+const atmosphere=document.querySelector('.shop-atmosphere');
+const heroSection=document.querySelector('.hero');
+let scissorsTimer=null;
+function updateScissors(){
+  const heroBottom=heroSection?.getBoundingClientRect().bottom??0;
+  if(heroBottom>80){
+    clearTimeout(scissorsTimer);
+    atmosphere?.classList.remove('scissors-away');
+  }else if(!atmosphere?.classList.contains('scissors-away')&&!scissorsTimer){
+    scissorsTimer=setTimeout(()=>{atmosphere?.classList.add('scissors-away');scissorsTimer=null},2000);
+  }
+}
+addEventListener('scroll',updateScissors,{passive:true});
 
 // The companion hops between visible page items, settles above them, and invites a WhatsApp chat.
 const mascot=document.getElementById('mascot');
