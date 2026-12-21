@@ -266,6 +266,26 @@ main,footer,.dock{position:relative;z-index:1}
   .mascot-bubble{left:0;bottom:70px;min-width:158px;max-width:min(205px,calc(100vw - 88px));padding:10px 12px;font-size:10px}
   .mascot.intro-active{left:calc(50% - 32px);top:calc(50% - 39px);transform:scale(1.7)!important}
 }
+/* refined phone mascot proportions and opening handoff */
+@media(max-width:600px){
+  .mascot-shell::after{left:-4px;top:-12px;width:66px;height:33px}
+  .mascot.intro-active{
+    left:calc(50% - 32px);
+    top:calc(50% - 39px);
+    transform:translate3d(0,0,0) scale(2.35) rotate(-7deg)!important;
+    transition:transform 1.65s cubic-bezier(.2,.85,.18,1),filter .5s ease;
+    filter:drop-shadow(0 24px 28px rgba(0,0,0,.2));
+  }
+}
+.mascot.intro-active .mascot-shell{animation:introMascotFloat 1.8s ease-in-out infinite}
+@keyframes introMascotFloat{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-7px) rotate(2deg)}
+}
+.mascot:not(.intro-active) .mascot-shell{animation:none}
+@media(prefers-reduced-motion:reduce){
+  .mascot.intro-active .mascot-shell{animation:none}
+}
 @media(max-width:380px){
   .sec{padding-inline:1rem}
   .title{font-size:clamp(3.2rem,18vw,4.3rem)}
@@ -594,11 +614,16 @@ if(mascot){
   function finishIntro(){
     if(!intro)return;
     intro=false;
-    mascot.classList.remove('intro-active');
+    // Reveal the hero first, then let the mascot glide out of its centered intro pose.
     document.body.classList.add('page-ready');
     introScreen.classList.add('dismiss');
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        mascot.classList.remove('intro-active');
+        schedule();
+      });
+    });
     showGreeting();
-    schedule();
     setTimeout(()=>introScreen.remove(),1000);
   }
   if(reduced){
